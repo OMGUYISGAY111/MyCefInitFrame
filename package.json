@@ -1,0 +1,21 @@
+{
+  "name": "MyCefApp",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "setup": "pnpm install && pnpm -C render install && dotnet restore host/MyCefApp.csproj",
+    "dev": "concurrently -k -n vite,cef -c cyan,magenta \"pnpm -C render dev\" \"wait-on tcp:5173 && dotnet run --project host/MyCefApp.csproj -- --dev\"",
+    "build": "pnpm -C render build && dotnet publish host/MyCefApp.csproj -c Release -o publish && echo [OK] exe成功生成在publish路径",
+    "start": "dotnet run --project host/MyCefApp.csproj -c Release -- --packaged",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.33.0",
+  "devDependencies": {
+    "concurrently": "^10.0.6",
+    "wait-on": "^9.5.1"
+  }
+}

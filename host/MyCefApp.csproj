@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- 决定生成exe的名字 -->
+    <AssemblyName>MyCefAppNew</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CefSharp.WinForms.NETCore" Version="156.0.300" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 把 render/dist 拷到输出目录的 wwwroot，发布态的 app:// 协议就从这个目录读文件。
+         注意：dist 必须在 dotnet build/publish 之前先 `pnpm -C render build` 生成。 -->
+    <None Include="..\render\dist\**\*.*"
+          LinkBase="wwwroot"
+          Visible="false"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,157 @@
+# ============================================================
+#  MyCefApp —— C# / CEFSharp (+ Vue/Vite 渲染层）项目忽略规则
+#  位置：仓库根目录，对 host/ 与 render/ 同时生效。
+# ============================================================
+
+# ---------- Node / pnpm ----------
+node_modules/
+.pnpm-store/
+.npm/
+.pnpm-debug.log*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs/
+*.log
+
+# ---------- Vite 前端构建产物 ----------
+render/dist/
+render/dist-ssr/
+dist/
+dist-ssr/
+.vite/
+*.local
+*.tsbuildinfo
+
+# ---------- .NET / Visual Studio 构建输出 ----------
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+.vs/
+artifacts/
+publish/
+
+# ---------- Visual Studio / Rider 用户级文件 ----------
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.rsuser
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+*.ldep
+
+# ---------- NuGet ----------
+packages/
+!**/packages/repositories.config
+*.nupkg
+*.snupkg
+project.lock.json
+project.assets.json
+*.nuget.props
+*.nuget.targets
+
+# ---------- 构建 / 测试中间产物 ----------
+TestResults/
+[Tt]est[Rr]esult*/
+coverage/
+*.coverage
+*.coveragexml
+*.trx
+*.binlog
+*.msbuild.log
+*.tlog
+[Bb]uild[Ll]og.*
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.cache
+*.tlb
+*.tli
+*.tlh
+*.tmp
+*.temp
+*.scc
+*tmp_proj*
+
+# ---------- 调试 / 崩溃转储 ----------
+*.dmp
+*.mdmp
+*.hdmp
+*.pidb
+*.svclog
+*.wixobj
+*.wixpdb
+
+# ---------- 操作系统文件 ----------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+._*
+
+# ---------- 编辑器 / IDE ----------
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.iml
+*.sw?
+*~
+*.bak
+*.orig
+nul
+
+# ---------- 本地私密配置（敏感信息，务必不要提交） ----------
+.env
+.env.*
+!.env.example
+*.secret
+*.pfx
+*.p12
+*.snk
+appsettings.Local.json
+appsettings.*.Local.json
+
+# ---------- CEFSharp / CEF 原生二进制 ----------
+# CEF 运行库由 NuGet（CefSharp.WinForms.NETCore -> CefSharp.Common / cef.redist）
+# 自动还原到 bin/obj，因此无需入库。
+# 注意：若你手工把 CEF 运行库直接放进仓库某目录，请删掉下面相应规则。
+runtimes/
+locales/
+swiftshader/
+libcef.dll
+libEGL.dll
+libGLESv2.dll
+chrome_elf.dll
+d3dcompiler_*.dll
+CefSharp.BrowserSubprocess.exe
+CefSharp.BrowserSubprocess.Core.dll
+icudtl.dat
+snapshot_blob.bin
+v8_context_snapshot.bin
+resources.pak
+cef.pak
+cef_100_percent.pak
+cef_200_percent.pak
+cef_extensions.pak
+devtools_resources.pak
+*.dat.br
+CEF_*.log
+chromium_debug.log
+
+# ---------- CEF 运行时缓存 / 用户数据目录 ----------
+# 仅当本地调试时把 userDataDir / cachePath 指到仓库内才会产生
+[Uu]ser [Dd]ata/
+Cache/
+GPUCache/
+Code Cache/
+Session Storage/
+Local Storage/
+IndexedDB/
+Service Worker/
+crash_reports/
