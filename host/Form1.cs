@@ -1,4 +1,6 @@
 namespace MyCefApp;
+
+using System.Text.Json;
 using CefSharp;
 using CefSharp.WinForms;
 
@@ -17,10 +19,23 @@ public partial class Form1 : Form
         // startUrl 由 AppEnvironment 决定：
         //   开发态 http://localhost:5173/   → Vite dev server
         //   发布态 app://local/index.html   → wwwroot 里的 dist 产物
-        chrome = new ChromiumWebBrowser(startUrl);
+        chrome = new ChromiumWebBrowser();
         chrome.Dock = DockStyle.Fill;
         Controls.Add(chrome);
         chrome.KeyboardHandler = new CefKeyboardHandler();
+        //C#函数 -> JS 
+        chrome.JavascriptObjectRepository.Register(
+                        "backend",
+                        new BackendBridge(),
+                        BindingOptions.DefaultBinder
+                    );
+        chrome.Load(startUrl);
+    }
+
+    //JS -> C# 
+    private void NotifyVueWithData(string message)
+    {
+        var payload = JsonSerializer.Serialize(new {text = message});
     }
 }
 
@@ -42,3 +57,4 @@ public class CefKeyboardHandler : IKeyboardHandler
         return false;
     }
 }
+

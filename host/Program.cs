@@ -12,6 +12,7 @@ static class Program
     [STAThread]
     static void Main()
     {
+        CefSharpSettings.ConcurrentTaskExecution = true;
         var settings = new CefSettings();
 
         // ── 协议按模式二选一 ────────────────────────────────────────────────
