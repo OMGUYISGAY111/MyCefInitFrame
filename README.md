@@ -27,3 +27,10 @@ vue前端相关代码存放地点
 
 ### 如何修改导出的exe名字
 修改host/MyCefApp.csproj的PropertyGroup标签里的AssemblyName标签的内容
+
+### 如何在JS里使用C#函数
+在host的backendApi.cs里放函数，然后在vue组件里用waitForBackend函数获取backend,然后可以通过backend调用放置的函数(注意更新types的cef.d.ts)
+
+### 如何在C#里调用JS代码
+Form1里：在cs文件里调用Form的chrome字段的
+chrome.ExecuteScriptAsync(script)方法

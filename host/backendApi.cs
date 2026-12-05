@@ -1,5 +1,5 @@
 /// <summary>
-/// 后端api
+/// 后端api,注意CefSharp 会把方法名转成 camelCase：GetHostInfo -> getHostInfo
 /// </summary>
 public class BackendBridge
 {

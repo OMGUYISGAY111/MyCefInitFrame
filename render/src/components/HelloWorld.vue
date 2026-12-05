@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import heroImg from '../assets/hero.png'
 import viteLogo from '../assets/vite.svg'
 import vueLogo from '../assets/vue.svg'
@@ -65,7 +65,10 @@ async function readFile(path:string) {
   }
 }
 
-// JS函数 -> C#
+function handleBackend(event:Event) {
+  console.log(event);
+}
+
 const count = ref(0)
 
 CheckVersion();
@@ -73,6 +76,11 @@ CheckVersion();
 onMounted(() => {
   CheckVersion();
   readFile("lol");
+  document.addEventListener('backend-message',handleBackend);
+})
+
+onUnmounted(() => {
+  document.removeEventListener('backend-message',handleBackend);
 })
 </script>
 

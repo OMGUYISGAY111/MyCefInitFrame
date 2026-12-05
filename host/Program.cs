@@ -46,10 +46,11 @@ static class Program
 
         // To customize application configuration such as set high DPI settings or default font,
         // see https://aka.ms/applicationconfiguration.
+        var MainForm = new Form1(AppEnvironment.StartUrl);
+
         ApplicationConfiguration.Initialize();
         Application.EnableVisualStyles();
-        Application.Run(new Form1(AppEnvironment.StartUrl));
-
+        Application.Run(MainForm);
         Cef.Shutdown();
     }
 }

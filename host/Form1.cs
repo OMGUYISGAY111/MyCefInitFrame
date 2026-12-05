@@ -30,12 +30,29 @@ public partial class Form1 : Form
                         BindingOptions.DefaultBinder
                     );
         chrome.Load(startUrl);
+
+        chrome.FrameLoadEnd += (sender, args) =>
+        {
+            NotifyVueWithData("界面已就绪");   // 注册完立刻通知
+        };
     }
 
     //JS -> C# 
     private void NotifyVueWithData(string message)
     {
         var payload = JsonSerializer.Serialize(new {text = message});
+        var script = 
+        $@"
+        document.dispatchEvent(new CustomEvent('backend-message',{{
+            detail: {payload}
+        }}));
+        ";
+        chrome.ExecuteScriptAsync(script);
+    }
+
+    public void ExecuteScript(string script)
+    {
+        chrome.ExecuteScriptAsync(script);
     }
 }
 
